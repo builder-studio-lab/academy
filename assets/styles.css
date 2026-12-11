@@ -416,6 +416,8 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
 .team-card--hot { border-color: #a7d9c4; box-shadow: 0 16px 38px rgba(5, 150, 105, .14); }
 .team-card--hot .team-card__role { color: #fff; background: linear-gradient(140deg, var(--brand-deep), var(--brand)); border-color: transparent; }
 .team-card--hot .team-card__role::before { background: var(--mint); }
+.team-card--guest { background: linear-gradient(180deg, #f2fbf7 0%, #fff 70%); border-color: #b7e4cf; }
+.team-card--guest .team-card__role { background: #e8f8f1; }
 
 /* ── 포함 / 심화 비교 카드 ─────────────────────────────────────────────── */
 .plans { display: grid; gap: 14px; }
@@ -703,7 +705,7 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
   .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .notice-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stage-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .team-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .team-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .vs-table { font-size: 13.5px; }
   .vs-table th, .vs-table td { padding: 13px 14px; }
@@ -774,4 +776,5 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
 @media (min-width: 1180px) {
   .hero h1 { font-size: 46px; }
   .nav { gap: 22px; }
+  .team-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
