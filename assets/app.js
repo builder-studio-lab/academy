@@ -137,6 +137,7 @@
       });
     }
     video.addEventListener("play", syncVideoState);
+    video.addEventListener("play", function () { videoCard.classList.add("is-started"); }, { once: true });
     video.addEventListener("pause", syncVideoState);
     video.addEventListener("ended", syncVideoState);
     syncVideoState();
