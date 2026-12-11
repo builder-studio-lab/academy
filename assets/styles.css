@@ -164,7 +164,7 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
 .notice-strip:hover .notice-strip__more span { transform: translateX(3px); }
 
 .hero__inner { position: relative; z-index: 1; display: grid; gap: 22px; }
-.hero__cta { margin-top: 2px; }
+.hero__cta { margin-top: 20px; }
 
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
@@ -865,12 +865,11 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
   .hero { padding: 40px 0 18px; }
   .hero__inner {
     grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
-    grid-template-areas: "copy visual" "cta visual";
-    column-gap: 48px; row-gap: 0; align-items: start;
+    column-gap: 48px; align-items: start;
   }
-  .hero__copy { grid-area: copy; }
-  .hero__cta { grid-area: cta; margin-top: 24px; }
-  .hero__visual { grid-area: visual; align-self: start; justify-self: end; }
+  .hero__copy { min-width: 0; }
+  .hero__cta { margin-top: 26px; }
+  .hero__visual { align-self: start; justify-self: end; }
   .video-card { max-width: 360px; }
   .hero h1 { font-size: 44px; }
   .hero__lead { font-size: 16.5px; max-width: 34em; }
