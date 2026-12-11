@@ -18,7 +18,7 @@
       tag: "오픈 준비 중",
       tagType: "notice",
       date: "2026-12-11",
-      title: "0단계 무료 특강 · 온라인 원데이 세미나 2기 일정 곧 공개",
+      title: "1시간 무료 오픈강의 · 온라인 원데이 2기 일정 곧 공개",
       body: "준비가 끝나는 대로 이곳과 알림 신청하신 연락처로 가장 먼저 안내드립니다. 확정 전에는 어떤 비용도 청구하지 않습니다.",
       pinned: true
     },
@@ -34,7 +34,7 @@
       tag: "안내",
       tagType: "info",
       date: "2026-12-11",
-      title: "0단계 안내 영상 공개 (약 38초)",
+      title: "강의 안내 영상 38초 공개 — 현직 택시기사 실전 스토리",
       body: "컴퓨터 앞에 앉지 않아도 되는 이유를 영상으로 먼저 확인하세요. 페이지 맨 위에서 바로 재생됩니다.",
       link: "#top",
       linkText: "안내 영상 보기",
@@ -301,9 +301,62 @@
     });
   }
 
-  /* ── 5) 스크롤 등장 ─────────────────────────────────────────────────── */
+  /* ── 5) 도표 라이트박스 (탭하면 전체 화면 확대) ─────────────────────── */
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lightboxImg");
+  var lbTitle = document.getElementById("lightboxTitle");
+  var lbStage = document.getElementById("lightboxStage");
+  var lbZoom = document.getElementById("lightboxZoom");
+  var lbClose = document.getElementById("lightboxClose");
+
+  if (lb && lbImg && lbStage && typeof lb.showModal === "function") {
+    var lbZoomed = false;
+
+    var setLbZoom = function (on) {
+      lbZoomed = !!on;
+      lbStage.classList.toggle("is-zoom", lbZoomed);
+      if (lbZoom) {
+        lbZoom.textContent = lbZoomed ? "전체 보기" : "확대";
+        lbZoom.setAttribute("aria-pressed", String(lbZoomed));
+      }
+      lbStage.scrollTop = 0;
+      lbStage.scrollLeft = 0;
+    };
+
+    var openLb = function (src, title, alt) {
+      if (!src) return;
+      lbImg.src = src;
+      lbImg.alt = alt || title || "도표";
+      if (lbTitle) lbTitle.textContent = title || "도표";
+      /* 폰처럼 좁은 화면은 도표 글씨가 작아서 확대 상태로 시작 */
+      setLbZoom(window.innerWidth < 760);
+      if (!lb.open) lb.showModal();
+    };
+
+    document.addEventListener("click", function (e) {
+      var trigger = e.target.closest ? e.target.closest("[data-zoom]") : null;
+      if (!trigger) return;
+      e.preventDefault();
+      var inner = trigger.querySelector("img");
+      openLb(trigger.getAttribute("data-zoom"), trigger.getAttribute("data-zoom-title"), inner ? inner.alt : "");
+    });
+
+    /* 스크롤(끌기)은 확대 유지, 짧은 탭만 확대/전체 보기 전환 */
+    var downX = 0, downY = 0;
+    lbStage.addEventListener("pointerdown", function (e) { downX = e.clientX; downY = e.clientY; });
+    lbStage.addEventListener("pointerup", function (e) {
+      if (Math.abs(e.clientX - downX) < 12 && Math.abs(e.clientY - downY) < 12) setLbZoom(!lbZoomed);
+    });
+
+    if (lbZoom) lbZoom.addEventListener("click", function (e) { e.stopPropagation(); setLbZoom(!lbZoomed); });
+    if (lbClose) lbClose.addEventListener("click", function () { lb.close(); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+    lb.addEventListener("close", function () { setLbZoom(false); lbImg.removeAttribute("src"); });
+  }
+
+  /* ── 6) 스크롤 등장 ─────────────────────────────────────────────────── */
   var targets = document.querySelectorAll(
-    ".section__head, .notice-card, .pillar, .beats, .stage, .apply__intro, .apply__card, .faq details"
+    ".section__head, .notice-card, .vs-table, .diagram, .stage-card, .plan, .instructor, .proof__meta, .apply__intro, .apply__card, .faq details"
   );
 
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
