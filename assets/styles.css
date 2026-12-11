@@ -1039,3 +1039,14 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
   .ebook__cover strong { font-size: 16px; }
   .ebook-band { padding: 24px 0; }
 }
+
+/* ── 보정 (2026-12-11 라이브 검수) ──────────────────────────────────────── */
+.nav a, .nav__cta { white-space: nowrap; }
+.hero h1 { text-wrap: balance; }
+.hero__ebook-text span { display: block; }
+.ebook {
+  background:
+    radial-gradient(115% 95% at 100% 0%, rgba(52, 211, 153, .26), rgba(52, 211, 153, 0) 58%),
+    linear-gradient(135deg, #032321 0%, #064e3b 58%, #0b6650 100%);
+}
+.ebook::before { display: none; }
