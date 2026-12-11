@@ -372,7 +372,8 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
 .section--pain .section__eyebrow { color: #b45309; }
 .pain-cards { display: grid; gap: 12px; }
 .pain-card {
-  position: relative; background: linear-gradient(180deg, #fff8ee 0%, #fff 58%);
+  position: relative; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, #fff8ee 0%, #fff 58%);
   border: 1px solid #f2e2cc; border-radius: var(--radius);
   padding: 18px 16px 15px; box-shadow: var(--shadow-sm);
 }
@@ -388,9 +389,9 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
   box-shadow: 0 5px 14px rgba(217, 119, 6, .24);
 }
 .pain-card h3 { margin-top: 10px; font-size: 16.5px; color: var(--ink); letter-spacing: -.02em; }
-.pain-card__body { margin-top: 8px; font-size: 13.2px; line-height: 1.72; color: #4a5551; }
+.pain-card__body { margin-top: 8px; margin-bottom: 12px; font-size: 13.2px; line-height: 1.72; color: #4a5551; }
 .pain-card__stop {
-  margin-top: 12px; padding-top: 10px; border-top: 1px dashed #f0ddc4;
+  margin-top: auto; padding-top: 10px; border-top: 1px dashed #f0ddc4;
   font-size: 12px; font-weight: 800; color: #9a5b08; letter-spacing: -.01em;
 }
 .pain-bridge {
