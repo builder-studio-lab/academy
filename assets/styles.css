@@ -644,6 +644,7 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
   flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch;
   padding: 8px; background: #021412;
 }
+.lightbox__stage:not(.is-zoom) { display: flex; align-items: center; justify-content: center; }
 .lightbox__stage img {
   display: block; width: 100%; height: auto; max-width: 100%;
   border-radius: 8px; background: #fff;
