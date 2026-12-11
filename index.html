@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>빌더스튜디오랩 아카데미 | 폰 하나로 1인 앱 제작사 시스템 3분 복제</title>
-<meta name="description" content="컴퓨터 없이 폰 하나로. Builder-a4u 조종석 + 무료 AI 직원 4명의 0원 공장으로, 이미 매출이 도는 1인 앱 제작사 시스템을 3분에 복제하는 교육과정. 1단계 무료 오픈강의 · 2단계 원데이 세미나 · 3단계 4주 마스터.">
+<title>빌더스튜디오랩 아카데미 | AI로 앱 만들다 멈추는 3가지 이유와 폰 하나로 뚫는 해답</title>
+<meta name="description" content="AI로 앱 만들고 돈 번다는데 왜 90%는 시작도 못 하고 멈출까요? PC·개발 툴의 벽, 유료 토큰 탕진과 화면 꼬임, 앱만 만들고 돈은 못 버는 3가지 벽을 1:1로 뒤집는 해답 — 폰 조종석 Builder-a4u · AI 제작팀 3팀 분업 · 8단계 외주·납품 파이프라인. 1단계 무료 오픈강의부터.">
 <meta name="theme-color" content="#032321">
 <link rel="canonical" href="https://builder-studio-lab.github.io/academy/">
 <meta name="robots" content="index, follow">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="빌더스튜디오랩 아카데미">
-<meta property="og:title" content="컴퓨터 없이 폰 하나로, 나만의 AI 앱 개발사 시스템을 3분에 복제">
-<meta property="og:description" content="조종석(코드 주권) + 무료 AI 4명 0원 공장. 앱 만드는 법이 아니라, 이미 매출이 도는 1인 앱 제작사 세트를 3분에 복제합니다.">
+<meta property="og:title" content="AI로 앱 만들고 돈 번다는데, 왜 90%는 시작도 못 하고 멈출까요?">
+<meta property="og:description" content="PC·개발 툴의 벽, 유료 토큰 탕진·화면 꼬임, 앱만 만들고 돈은 못 범. 3가지 벽을 1:1로 뒤집는 세트 — 폰 조종석 + AI 제작팀 + 8단계 납품 파이프라인.">
 <meta property="og:url" content="https://builder-studio-lab.github.io/academy/">
 <meta property="og:image" content="https://builder-studio-lab.github.io/academy/assets/poster.jpg">
 <meta property="og:locale" content="ko_KR">
@@ -33,7 +33,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/styles.css?v=9">
+<link rel="stylesheet" href="assets/styles.css?v=10">
 
 <script type="application/ld+json">
 {
@@ -62,13 +62,12 @@
     </a>
 
     <nav class="nav" id="nav" aria-label="주요 메뉴">
-      <a href="#why">왜 이 과정인가</a>
-      <a href="#pipeline">8단계 흐름</a>
-      <a href="#team">AI 제작팀</a>
-      <a href="#roadmap">3단계 로드맵</a>
-      <a href="#instructor">강사 소개</a>
-      <a href="#proof">실제 납품</a>
-      <a href="#faq">자주 묻는 질문</a>
+      <a href="#pain">왜 막힐까</a>
+      <a href="#solution">해답</a>
+      <a href="#flow">8단계</a>
+      <a href="#team">AI 팀</a>
+      <a href="#roadmap">로드맵</a>
+      <a href="#instructor">강사 증명</a>
       <a class="nav__cta" href="#apply">무료 오픈강의 알림</a>
     </nav>
 
@@ -79,8 +78,10 @@
 </header>
 
 <main id="main">
-  <!-- ══════════ HERO ══════════ -->
-  <section class="hero" id="top">
+  <div id="top"></div>
+
+  <!-- ══════════ HERO · 문제 제기 ══════════ -->
+  <section class="hero" id="hero">
     <div class="hero__glow hero__glow--a" aria-hidden="true"></div>
     <div class="hero__glow hero__glow--b" aria-hidden="true"></div>
 
@@ -94,16 +95,14 @@
 
       <div class="hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>빌더스튜디오랩 아카데미 · 강의 안내 영상 공개</p>
-          <h1>컴퓨터 없이 폰 하나로,<br><span class="grad-ink">나만의 AI 앱 개발사 시스템</span>을<br>3분에 복제하세요</h1>
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>PROBLEM → SOLUTION</p>
+          <h1>AI로 앱 만들고 돈 번다는데,<br><span class="grad-ink">왜 90%는 시작도 못 하고</span><br>멈출까요?</h1>
           <p class="hero__lead">
-            AI 비서에게 말로만 맡기면 유료 토큰만 녹고, 고칠 때마다 화면이 꼬입니다.
-            <strong>Builder-a4u</strong>는 폰에서 직접 보고·승인하고·되돌리는 <strong>내 손안의 조종석</strong>,
-            <strong>무료 AI 직원 4명</strong>은 결제 없이 돌아가는 <strong>0원 공장</strong>입니다.
+            코딩 툴 앞에서 막히고, 유료 토큰만 녹고, 만들어도 팔 데가 없기 때문입니다.
+            앱 하나가 아니라 폰 안의 <strong>‘1인 앱 제작사’</strong>를 통째로 복제해야 끝납니다.
           </p>
           <p class="hero__lead hero__lead--sub">
-            앱 하나 만드는 법이 아니라, 이미 매출이 도는
-            <strong>1인 앱 제작사 세트(영업·수주·제작·이관)</strong>를 통째로 복제합니다.
+            이 페이지는 <strong>① 왜 막히는지</strong> → <strong>② 무엇으로 뚫는지</strong> → <strong>③ 왜 그게 실제로 되는지</strong> 순서로만 이어집니다.
           </p>
         </div>
 
@@ -141,7 +140,7 @@
               무료 오픈강의 알림 신청
               <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn btn--ghost" href="#roadmap">3단계 로드맵 보기</a>
+            <a class="btn btn--ghost" href="#pain">왜 막히는지 보기</a>
           </div>
 
           <ul class="hero__chips">
@@ -162,62 +161,123 @@
     </div>
   </section>
 
-  <!-- ══════════ 왜 Builder-a4u 인가 ══════════ -->
-  <section class="section" id="why">
+  <!-- ══════════ PROBLEM · 3대 페인포인트 ══════════ -->
+  <section class="section section--pain" id="pain">
     <div class="wrap">
       <header class="section__head">
-        <p class="section__eyebrow">WHY</p>
-        <h2>일반 AI 비서와 무엇이 다른가<br><small>말로 시키는 AI vs 내가 조종하는 AI 공장</small></h2>
-        <p class="section__lead">같은 AI를 써도 결과가 갈리는 지점은 <strong>“누가 최종 승인 버튼을 누르는가”</strong>입니다.</p>
+        <p class="section__eyebrow">PROBLEM · 3 PAIN POINTS</p>
+        <h2>왜 열심히 따라 해도 수익까지 못 갈까요?<small>앱 만드는 법은 유튜브에 넘쳐납니다. 멈추는 지점은 딱 세 곳입니다.</small></h2>
+        <p class="section__lead">세 가지 중 <strong>하나만 막혀도 수익은 0원</strong>입니다. 순서대로, 대부분이 여기서 멈춥니다.</p>
       </header>
 
-      <table class="vs-table">
-        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">일반 AI 비서와 Builder-a4u 비교</caption>
-        <thead>
-          <tr>
-            <th scope="col">구분</th>
-            <th scope="col">일반 AI 비서</th>
-            <th scope="col" class="is-new">Builder-a4u + AI 제작팀</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">작업 방식</th>
-            <td class="is-old">말로 시키고 기다림</td>
-            <td class="is-new">폰에서 직접 보고·승인·되돌림</td>
-          </tr>
-          <tr>
-            <th scope="row">수정할 때</th>
-            <td class="is-old">대화가 길어지면 화면이 꼬임</td>
-            <td class="is-new">PR 단위로 되돌리기 가능</td>
-          </tr>
-          <tr>
-            <th scope="row">비용</th>
-            <td class="is-old">유료 토큰이 계속 소모</td>
-            <td class="is-new">무료 AI 4명 + 메타 뮤즈가 작업 90% 처리</td>
-          </tr>
-          <tr>
-            <th scope="row">결과물</th>
-            <td class="is-old">남의 플랫폼에 갇힘</td>
-            <td class="is-new">내 GitHub·내 코드 (이관·외주·판매)</td>
-          </tr>
-          <tr>
-            <th scope="row">준비물</th>
-            <td class="is-old">PC와 개발 환경</td>
-            <td class="is-new">폰 하나</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="vs-note">무료 AI 4명 · 메타 뮤즈 · 클로드 코드가 어떻게 나뉘어 일하는지는 <a href="#team">AI 제작팀 구성</a>에 도표로 정리했습니다.</p>
+      <ol class="pain-cards">
+        <li class="pain-card">
+          <p class="pain-card__no"><span aria-hidden="true">01</span>PC · 개발 툴의 벽</p>
+          <h3>AI가 짜준다는데, 터미널 앞에서 멈춥니다</h3>
+          <p class="pain-card__body">터미널·코드 편집기·깃허브 명령어. 설명을 봐도 손이 안 따라갑니다. PC 앞에 앉을 시간이 없는 사람은 시작조차 못 합니다.</p>
+          <p class="pain-card__stop">여기서 멈추면 — 코드 한 줄도 못 써 봄</p>
+        </li>
+        <li class="pain-card">
+          <p class="pain-card__no"><span aria-hidden="true">02</span>토큰 탕진 · 화면 꼬임</p>
+          <h3>AI 비서만 믿다 유료 토큰만 녹습니다</h3>
+          <p class="pain-card__body">채팅으로만 시키면 유료 토큰이 펑펑 나가고, 고칠 때마다 화면이 깨집니다. 무엇이 바뀌었는지 내 손으로 확인·복구할 방법이 없습니다.</p>
+          <p class="pain-card__stop">여기서 멈추면 — 결제만 늘고 결과물은 그대로</p>
+        </li>
+        <li class="pain-card">
+          <p class="pain-card__no"><span aria-hidden="true">03</span>앱만 만들고 돈은 못 범</p>
+          <h3>만들 줄 알아도, 팔 줄을 모릅니다</h3>
+          <p class="pain-card__body">고객 유입·상담·계약·작업계획서·납품·AS 시스템이 없습니다. 앱은 완성됐는데 수익은 0원인 이유입니다.</p>
+          <p class="pain-card__stop">여기서 멈추면 — 취미로 끝나고 사업이 안 됨</p>
+        </li>
+      </ol>
+
+      <p class="pain-bridge">
+        세 가지 중 하나만 빠져도 실패합니다. 그래서 <strong>하나씩 배우는 강의로는 안 됩니다.</strong>
+        <a href="#solution">3가지를 한 번에 뒤집는 해답 보기 <span aria-hidden="true">→</span></a>
+      </p>
     </div>
   </section>
 
-  <!-- ══════════ 1인 앱 제작사 시스템 (8단계) ══════════ -->
-  <section class="section section--tint" id="pipeline">
+  <!-- ══════════ SOLUTION · 3가지 해답 + 왜 해답인가 ══════════ -->
+  <section class="section section--tint" id="solution">
     <div class="wrap wrap--wide">
       <header class="section__head">
-        <p class="section__eyebrow">SYSTEM · 8 STEPS</p>
-        <h2>1인 앱 제작사 시스템을 통째로 복제합니다<br><small>의뢰가 들어와 납품되고 후속 관리까지 — 8단계가 내 환경에 그대로 깔립니다</small></h2>
+        <p class="section__eyebrow">SOLUTION · WHY IT WORKS</p>
+        <h2>그래서 우리는 3가지를 1:1로 뒤집었습니다<small>문제 1 · 2 · 3에 정확히 대응하는 세 가지 해답, 그리고 각 해답이 왜 통하는지</small></h2>
+        <p class="section__lead">앱 만드는 법을 더 가르치지 않습니다. <strong>막히는 지점을 하나씩 없애는 세트</strong>를 여러분 계정에 그대로 깔아 드립니다.</p>
+      </header>
+
+      <ol class="sol-cards">
+        <li class="sol-card">
+          <p class="sol-card__pain"><span class="sol-card__pain-no">PAIN 01</span>PC · 개발 툴의 벽</p>
+          <h3>폰 안의 조종석, <strong>Builder-a4u</strong></h3>
+          <p class="sol-card__body">PC 없이 운전석·지하철에서도 클릭 한 번에 PR·미리보기·배포·복구까지. 내 손으로 통제합니다.</p>
+          <p class="sol-card__why"><span class="sol-card__why-label">왜 해답인가</span>터미널 명령을 외울 필요 없이 승인 버튼이 내 폰에 있습니다. 되돌리기도 내 손으로 됩니다.</p>
+        </li>
+        <li class="sol-card sol-card--hot">
+          <p class="sol-card__pain"><span class="sol-card__pain-no">PAIN 02</span>토큰 탕진 · 화면 꼬임</p>
+          <h3>AI 제작팀 <strong>3팀 분업</strong><br>(코딩 · 영상 · 고객응대)</h3>
+          <p class="sol-card__body">무료 AI 4명 + 메타 뮤즈가 작업의 90%를 결제 없이 먼저 처리하고, 피클이 고객 채팅·전화까지 24시 응대합니다.</p>
+          <p class="sol-card__why"><span class="sol-card__why-label">왜 해답인가</span>유료 토큰은 정말 어려운 10%에만 씁니다. 수정은 PR 단위로 남아, 화면이 꼬여도 직전 상태로 되돌릴 수 있습니다.</p>
+        </li>
+        <li class="sol-card">
+          <p class="sol-card__pain"><span class="sol-card__pain-no">PAIN 03</span>앱만 만들고 돈은 못 범</p>
+          <h3><strong>8단계</strong> 외주 · 납품 파이프라인 복제</h3>
+          <p class="sol-card__body">첫 상담부터 계약·작업계획서·납품·사후관리까지, 이미 매출이 도는 회사 시스템을 그대로 가져갑니다.</p>
+          <p class="sol-card__why"><span class="sol-card__why-label">왜 해답인가</span>검증된 순서라 비어 있는 단계가 없습니다. 앱을 만든 다음 날 바로 견적·납품이 가능한 상태가 됩니다.</p>
+        </li>
+      </ol>
+
+      <div class="solution-proof">
+        <h3 class="solution-proof__title">같은 AI를 써도 결과가 갈리는 이유는 <strong>한 가지</strong>입니다</h3>
+        <table class="vs-table">
+          <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">일반 AI 비서와 Builder-a4u 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">일반 AI 비서</th>
+              <th scope="col" class="is-new">Builder-a4u + AI 제작팀</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">작업 방식</th>
+              <td class="is-old">말로 시키고 기다림</td>
+              <td class="is-new">폰에서 직접 보고·승인·되돌림</td>
+            </tr>
+            <tr>
+              <th scope="row">수정할 때</th>
+              <td class="is-old">대화가 길어지면 화면이 꼬임</td>
+              <td class="is-new">PR 단위로 되돌리기 가능</td>
+            </tr>
+            <tr>
+              <th scope="row">비용</th>
+              <td class="is-old">유료 토큰이 계속 소모</td>
+              <td class="is-new">무료 AI 4명 + 메타 뮤즈가 작업 90% 처리</td>
+            </tr>
+            <tr>
+              <th scope="row">결과물</th>
+              <td class="is-old">남의 플랫폼에 갇힘</td>
+              <td class="is-new">내 GitHub·내 코드 (이관·외주·판매)</td>
+            </tr>
+            <tr>
+              <th scope="row">준비물</th>
+              <td class="is-old">PC와 개발 환경</td>
+              <td class="is-new">폰 하나</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="vs-note">무료 AI 4명 · 메타 뮤즈 · 클로드 코드가 어떻게 나뉘어 일하는지는 <a href="#team">AI 제작팀 구성</a>에 도표로 정리했습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ EVIDENCE 01 · 8단계 ══════════ -->
+  <section class="section" id="flow">
+    <div class="wrap wrap--wide">
+      <header class="section__head">
+        <p class="section__eyebrow">EVIDENCE 01 · 8 STEPS</p>
+        <h2>해답 ③의 실제 모습 — 1인 앱 제작사 시스템이 통째로 깔립니다<small>의뢰가 들어와 납품되고 후속 관리까지, 8단계가 내 환경에 그대로 복제됩니다</small></h2>
         <p class="section__lead">
           4주 마스터 과정에서는 앱 만드는 법만 배우는 게 아니라, 이
           <strong>8단계 고객응대·작업계획·제작·납품·후속관리 시스템</strong>까지 내 환경에 통째로 복제해 드립니다.
@@ -248,12 +308,12 @@
     </div>
   </section>
 
-  <!-- ══════════ AI 제작팀 · 토큰 90% 절약 구조 ══════════ -->
-  <section class="section section--team" id="team">
+  <!-- ══════════ EVIDENCE 02 · AI 제작팀 ══════════ -->
+  <section class="section section--tint section--team" id="team">
     <div class="wrap wrap--wide">
       <header class="section__head">
-        <p class="section__eyebrow">AI TEAM · 90% TOKEN SAVING</p>
-        <h2>혼자가 아닙니다 — 내 폰 안의 AI 제작팀</h2>
+        <p class="section__eyebrow">EVIDENCE 02 · AI TEAM · 90% TOKEN SAVING</p>
+        <h2>해답 ②의 실제 모습 — 혼자가 아닙니다, 내 폰 안의 AI 제작팀</h2>
         <p class="section__lead">
           제작자(대표)가 방향을 잡으면, 작업총괄 AI 비서(피클)가 코딩팀(무료 AI 4명 → 메타 뮤즈 무료 → 클로드 코드 최소 투입)·
           영상팀(CapCut · Vrew)·고객응대팀(고객 채팅·전화 상담, 작업계획서·사후관리)에 일을 배분해 유료 토큰을 90% 이상 아낍니다.
@@ -307,12 +367,12 @@
     </div>
   </section>
 
-  <!-- ══════════ 3단계 교육 로드맵 ══════════ -->
+  <!-- ══════════ EVIDENCE 03 · 3단계 교육 로드맵 ══════════ -->
   <section class="section" id="roadmap">
     <div class="wrap wrap--wide">
       <header class="section__head">
-        <p class="section__eyebrow">ROADMAP · 3 STEPS</p>
-        <h2>3단계 교육 로드맵<br><small>눈 뜨기(무료) → 내 공장 깔기(원데이) → 돈 벌기(4주 마스터)</small></h2>
+        <p class="section__eyebrow">EVIDENCE 03 · ROADMAP 3 STEPS</p>
+        <h2>해답을 내 것으로 만드는 3단계<br><small>눈 뜨기(무료) → 내 공장 깔기(원데이) → 돈 벌기(4주 마스터)</small></h2>
         <p class="section__lead">공통 DNA(폰 조종석 + 회사 시스템 복제)는 같고, 단계마다 뚫어야 할 벽 하나만 다릅니다.</p>
       </header>
 
@@ -370,11 +430,11 @@
     </div>
   </section>
 
-  <!-- ══════════ 원데이 vs 4주 마스터 ══════════ -->
+  <!-- ══════════ 각 단계 상세 커리큘럼 ══════════ -->
   <section class="section section--tint" id="curriculum">
     <div class="wrap">
       <header class="section__head">
-        <p class="section__eyebrow">CURRICULUM</p>
+        <p class="section__eyebrow">DETAIL · CURRICULUM</p>
         <h2>원데이에서 3가지를 완주하고,<br>4주에서 4가지를 심화합니다</h2>
         <p class="section__lead">원데이는 <strong>“내일 당장 쓸 무기”</strong>에 집중합니다. 브랜드·로그인·DB는 온라인 동시 진행 시 낙오 위험이 커서 4주로 미룹니다.</p>
       </header>
@@ -433,12 +493,12 @@
     </div>
   </section>
 
-  <!-- ══════════ 강사 소개 ══════════ -->
+  <!-- ══════════ EVIDENCE 04 · 강사 증명 ══════════ -->
   <section class="section" id="instructor">
     <div class="wrap">
       <header class="section__head">
-        <p class="section__eyebrow">INSTRUCTOR</p>
-        <h2>가르치는 사람은,<br>매일 이 방식으로 일하고 법니다<br><small>이론가가 아니라 현장에서 쓰는 사람이 알려드립니다</small></h2>
+        <p class="section__eyebrow">EVIDENCE 04 · INSTRUCTOR</p>
+        <h2>왜 이게 실제로 가능한가<br><small>이론가가 아니라, 매일 이 방법으로 일하고 법니다</small></h2>
       </header>
 
       <div class="instructor">
@@ -462,11 +522,11 @@
     </div>
   </section>
 
-  <!-- ══════════ 실제 납품 미리보기 ══════════ -->
+  <!-- ══════════ EVIDENCE 05 · 실제 납품 ══════════ -->
   <section class="section section--tint" id="proof">
     <div class="wrap">
       <header class="section__head">
-        <p class="section__eyebrow">PROOF</p>
+        <p class="section__eyebrow">EVIDENCE 05 · PROOF</p>
         <h2>실제로 납품한 사이트는 이렇게 생겼습니다</h2>
         <p class="section__lead">말이 아니라 결과물로 보여드립니다. 아래는 <strong>빌더스튜디오랩 자사 홈페이지</strong> 실제 화면입니다.</p>
       </header>
@@ -504,8 +564,45 @@
     </div>
   </section>
 
+  <!-- ══════════ FAQ ══════════ -->
+  <section class="section" id="faq">
+    <div class="wrap wrap--narrow">
+      <header class="section__head">
+        <p class="section__eyebrow">FAQ</p>
+        <h2>자주 묻는 질문</h2>
+      </header>
+
+      <div class="faq">
+        <details>
+          <summary>컴퓨터(PC)가 정말 필요 없나요?</summary>
+          <p>네. 이 과정의 전제가 “PC 앞에 앉을 수 없는 조건”입니다. 세팅, 코드 수정, 배포, 승인까지 전부 폰에서 하는 흐름으로 설계돼 있고, 원데이 세미나의 완주 목표도 내 폰에서 앱 하나를 고쳐 배포하는 것입니다.</p>
+        </details>
+        <details>
+          <summary>코딩을 한 줄도 모르는데 괜찮을까요?</summary>
+          <p>괜찮습니다. 코드를 쓰는 대신 AI가 만든 결과를 보고 승인·방향 결정을 합니다. 다만 “무엇을 만들고 싶은지”를 한 줄로 말할 수 있어야 실습이 빠릅니다.</p>
+        </details>
+        <details>
+          <summary>유료 AI 구독료가 계속 들어가나요?</summary>
+          <p>기본은 유지비 0원 구성입니다. 무료 AI 4명(@worker-pr)과 메타 뮤즈(무료)가 무료 티어를 순서대로 사용하고, 필요할 때만 유료 모델을 씁니다. 유료 사용은 선택이며, 원데이 세미나 범위에는 포함되지 않습니다.</p>
+        </details>
+        <details>
+          <summary>GitHub 계정이 필요한가요?</summary>
+          <p>무료 계정으로 시작합니다. 원데이 세미나에서 필요한 권한만 골라 발급하는 PAT(3스코프) 설정을 함께 진행하므로, 미리 준비하지 않으셔도 됩니다.</p>
+        </details>
+        <details>
+          <summary>원데이 세미나와 4주 마스터의 차이는 무엇인가요?</summary>
+          <p>원데이는 3가지를 100% 완주하는 데 집중합니다 — ① 내 폰 3분 공장 가동 ② 내일 당장 쓸 전용 상담 링크 ③ 1분 복붙 상담 코파일럿 세트. 브랜드 홈페이지·DB·1:1 채팅·유료 API 키·AEO는 온라인 동시 진행 시 낙오 위험이 커서 4주 마스터로 이관합니다.</p>
+        </details>
+        <details>
+          <summary>일정과 참가비는 언제 정해지나요?</summary>
+          <p>확정되는 즉시 공지사항과 신청하신 연락처로 안내드립니다. 확정 전에는 어떤 비용도 청구하지 않습니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- ══════════ 공지사항 ══════════ -->
-  <section class="section" id="notices">
+  <section class="section section--notices" id="notices">
     <div class="wrap">
       <header class="section__head">
         <p class="section__eyebrow">NOTICE</p>
@@ -586,43 +683,6 @@
       </div>
     </div>
   </section>
-
-  <!-- ══════════ FAQ ══════════ -->
-  <section class="section" id="faq">
-    <div class="wrap wrap--narrow">
-      <header class="section__head">
-        <p class="section__eyebrow">FAQ</p>
-        <h2>자주 묻는 질문</h2>
-      </header>
-
-      <div class="faq">
-        <details>
-          <summary>컴퓨터(PC)가 정말 필요 없나요?</summary>
-          <p>네. 이 과정의 전제가 “PC 앞에 앉을 수 없는 조건”입니다. 세팅, 코드 수정, 배포, 승인까지 전부 폰에서 하는 흐름으로 설계돼 있고, 원데이 세미나의 완주 목표도 내 폰에서 앱 하나를 고쳐 배포하는 것입니다.</p>
-        </details>
-        <details>
-          <summary>코딩을 한 줄도 모르는데 괜찮을까요?</summary>
-          <p>괜찮습니다. 코드를 쓰는 대신 AI가 만든 결과를 보고 승인·방향 결정을 합니다. 다만 “무엇을 만들고 싶은지”를 한 줄로 말할 수 있어야 실습이 빠릅니다.</p>
-        </details>
-        <details>
-          <summary>유료 AI 구독료가 계속 들어가나요?</summary>
-          <p>기본은 유지비 0원 구성입니다. 무료 AI 4명(@worker-pr)과 메타 뮤즈(무료)가 무료 티어를 순서대로 사용하고, 필요할 때만 유료 모델을 씁니다. 유료 사용은 선택이며, 원데이 세미나 범위에는 포함되지 않습니다.</p>
-        </details>
-        <details>
-          <summary>GitHub 계정이 필요한가요?</summary>
-          <p>무료 계정으로 시작합니다. 원데이 세미나에서 필요한 권한만 골라 발급하는 PAT(3스코프) 설정을 함께 진행하므로, 미리 준비하지 않으셔도 됩니다.</p>
-        </details>
-        <details>
-          <summary>원데이 세미나와 4주 마스터의 차이는 무엇인가요?</summary>
-          <p>원데이는 3가지를 100% 완주하는 데 집중합니다 — ① 내 폰 3분 공장 가동 ② 내일 당장 쓸 전용 상담 링크 ③ 1분 복붙 상담 코파일럿 세트. 브랜드 홈페이지·DB·1:1 채팅·유료 API 키·AEO는 온라인 동시 진행 시 낙오 위험이 커서 4주 마스터로 이관합니다.</p>
-        </details>
-        <details>
-          <summary>일정과 참가비는 언제 정해지나요?</summary>
-          <p>확정되는 즉시 공지사항과 신청하신 연락처로 안내드립니다. 확정 전에는 어떤 비용도 청구하지 않습니다.</p>
-        </details>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer">
@@ -635,11 +695,13 @@
       </div>
     </div>
     <nav class="site-footer__nav" aria-label="바닥 메뉴">
-      <a href="#why">왜 이 과정인가</a>
-      <a href="#pipeline">8단계 흐름</a>
+      <a href="#pain">왜 막힐까</a>
+      <a href="#solution">해답</a>
+      <a href="#flow">8단계 흐름</a>
       <a href="#team">AI 제작팀</a>
       <a href="#roadmap">3단계 로드맵</a>
       <a href="#instructor">강사 소개</a>
+      <a href="#proof">실제 납품</a>
       <a href="#notices">공지사항</a>
       <a href="#apply">알림 신청</a>
     </nav>
@@ -663,6 +725,6 @@
   <p class="lightbox__hint" id="lightboxHint">도표를 탭하면 확대/전체 보기가 바뀝니다 · 두 손가락으로 벌려도 됩니다</p>
 </dialog>
 
-<script src="assets/app.js?v=5" defer></script>
+<script src="assets/app.js?v=6" defer></script>
 </body>
 </html>

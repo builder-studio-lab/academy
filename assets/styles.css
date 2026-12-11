@@ -176,7 +176,7 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
 
 .hero h1 {
   margin: 16px 0 0;
-  font-size: clamp(27px, 7.4vw, 52px);
+  font-size: clamp(24px, 6.9vw, 50px);
   line-height: 1.24; letter-spacing: -.035em;
   color: #fff;
 }
@@ -366,6 +366,100 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
   font-weight: 800; color: var(--brand-ink);
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px;
 }
+
+/* ── 문제(PROBLEM) · 3대 페인포인트 ─────────────────────────────────────── */
+.section--pain { border-bottom: 1px solid var(--line); }
+.section--pain .section__eyebrow { color: #b45309; }
+.pain-cards { display: grid; gap: 12px; }
+.pain-card {
+  position: relative; background: linear-gradient(180deg, #fff8ee 0%, #fff 58%);
+  border: 1px solid #f2e2cc; border-radius: var(--radius);
+  padding: 18px 16px 15px; box-shadow: var(--shadow-sm);
+}
+.pain-card__no {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #9a5b08;
+}
+.pain-card__no span {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; flex: none; border-radius: 8px;
+  font-size: 11px; font-weight: 800; color: #fff;
+  background: linear-gradient(140deg, #f59e0b, #d97706);
+  box-shadow: 0 5px 14px rgba(217, 119, 6, .24);
+}
+.pain-card h3 { margin-top: 10px; font-size: 16.5px; color: var(--ink); letter-spacing: -.02em; }
+.pain-card__body { margin-top: 8px; font-size: 13.2px; line-height: 1.72; color: #4a5551; }
+.pain-card__stop {
+  margin-top: 12px; padding-top: 10px; border-top: 1px dashed #f0ddc4;
+  font-size: 12px; font-weight: 800; color: #9a5b08; letter-spacing: -.01em;
+}
+.pain-bridge {
+  margin-top: 18px; padding: 16px 17px; border-radius: var(--radius);
+  background: #fff8ee; border: 1px solid #f2e2cc;
+  font-size: 13.5px; line-height: 1.75; color: var(--muted);
+}
+.pain-bridge strong { color: var(--ink); }
+.pain-bridge a {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 8px;
+  font-weight: 800; color: var(--brand-ink);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px;
+}
+
+/* ── 해답(SOLUTION) · 3가지 1:1 대응 카드 ───────────────────────────────── */
+.sol-cards { display: grid; gap: 12px; }
+.sol-card {
+  position: relative; display: flex; flex-direction: column;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 16px 16px; box-shadow: var(--shadow-sm);
+}
+.sol-card__pain {
+  display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  font-size: 11.5px; font-weight: 700; color: var(--muted-2); letter-spacing: -.01em;
+}
+.sol-card__pain-no {
+  display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .04em;
+  color: #9a5b08; background: var(--amber-soft); border: 1px solid #f6dfc2;
+}
+.sol-card h3 {
+  margin-top: 10px; font-size: 17px; line-height: 1.38;
+  color: var(--ink); letter-spacing: -.025em;
+}
+.sol-card h3::before {
+  content: "⇣"; margin-right: 6px; font-size: 15px; font-weight: 800;
+  color: var(--brand); vertical-align: 1px;
+}
+.sol-card h3 strong { color: var(--brand-ink); }
+.sol-card__body { margin-top: 9px; margin-bottom: 14px; font-size: 13px; line-height: 1.7; color: #3b4a45; }
+.sol-card__why {
+  margin-top: auto;
+  font-size: 12.2px; line-height: 1.66; color: #34443e;
+  padding: 11px 12px; border-radius: 12px;
+  background: var(--tint); border: 1px solid var(--line);
+}
+.sol-card__why-label {
+  display: inline-block; margin-right: 6px; padding: 2px 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .02em; color: #fff;
+  background: linear-gradient(140deg, var(--brand-deep), var(--brand));
+  vertical-align: 1px;
+}
+.sol-card--hot { border-color: #a7d9c4; box-shadow: 0 16px 38px rgba(5, 150, 105, .14); }
+.sol-card--hot .sol-card__why { background: #f1fbf6; border-color: #c9ecdd; }
+.solution-proof {
+  margin-top: 26px; padding: 18px 16px 16px;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.solution-proof__title {
+  font-size: 15.5px; line-height: 1.45; color: var(--ink); letter-spacing: -.02em;
+}
+.solution-proof__title strong { color: var(--brand-ink); }
+.solution-proof .vs-table { margin-top: 14px; box-shadow: none; }
+.solution-proof .vs-note { margin-top: 12px; }
+
+/* ── 공지 섹션 구분선 ───────────────────────────────────────────────────── */
+.section--notices { border-top: 1px solid var(--line); }
+
 
 /* ── 단계 카드 ────────────────────────────────────────────────────────── */
 .stage-cards { display: grid; gap: 12px; margin-top: 16px; }
@@ -705,6 +799,9 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
   .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .notice-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stage-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .pain-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .sol-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .solution-proof { padding: 22px 22px 20px; }
   .team-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .vs-table { font-size: 13.5px; }
@@ -759,6 +856,11 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
   .section__head { margin-bottom: 30px; }
   .diagram__cap { padding: 18px 24px 20px; font-size: 13.5px; }
   .stage-card { padding: 22px 20px 20px; }
+  .pain-card, .sol-card { padding: 22px 20px 20px; }
+  .pain-card h3, .sol-card h3 { font-size: 17.5px; }
+  .pain-bridge { padding: 18px 20px; }
+  .solution-proof { padding: 26px 26px 22px; margin-top: 30px; }
+  .solution-proof__title { font-size: 17px; }
   .stage-cards { gap: 16px; margin-top: 22px; }
   .team-card { padding: 22px 20px 20px; }
   .team-cards { gap: 16px; margin-top: 22px; }

@@ -9,11 +9,13 @@
 ## 구조
 
 ```
-index.html            한 페이지 랜딩
-                      히어로 → 왜 Builder-a4u(비교표) → 8단계 제작·납품 흐름도 →
-                      AI 제작팀(토큰 90% 절약 도표) → 3단계 교육 로드맵 →
-                      원데이 vs 4주 마스터 → 강사 소개 →
-                      실제 납품 미리보기 → 공지 → 알림 신청 폼 → FAQ
+index.html            한 페이지 랜딩 — 문제 → 페인포인트 → 해답 → 증거 순서
+                      히어로(문제 제기) → 왜 막힐까(#pain, 3대 페인포인트) →
+                      해답(#solution, 3가지 1:1 대응 + 비교표) →
+                      8단계 제작·납품 흐름도(#flow) → AI 제작팀(토큰 90% 절약 도표 #team) →
+                      3단계 교육 로드맵(#roadmap) → 원데이 vs 4주 마스터(#curriculum) →
+                      강사 증명(#instructor) → 실제 납품 미리보기(#proof) →
+                      FAQ → 공지 → 알림 신청 폼
 assets/styles.css     스타일 (에메랄드 민트 톤 · 모바일 퍼스트 → 720px → 980px)
 assets/app.js         공지 데이터 · 메뉴 · 영상 재생 · 도표 라이트박스 · 신청 폼 전송 · 스크롤 등장
 assets/roadmap-3stage.jpg   3단계 교육 로드맵 도표 (1단계 무료 → 2단계 원데이 → 3단계 4주)
@@ -35,7 +37,7 @@ assets/logo-mark-*.png, favicon*, icon-*.png, apple-touch-icon.png, manifest*.js
 | 바꾸고 싶은 것 | 위치 |
 | --- | --- |
 | 공지사항 글 | `assets/app.js` 상단 `NOTICES` 배열 (`pinned: true`가 맨 위·상단 띠에 노출) |
-| 비교표·단계 카드·강사 소개 문구 | `index.html` `#why` · `#roadmap` · `#instructor` 섹션 |
+| 비교표·해답 카드·단계 카드·강사 소개 문구 | `index.html` `#solution` · `#pain` · `#roadmap` · `#instructor` 섹션 |
 | 도표 이미지 교체 | `index.html`의 `data-zoom` 경로 + `img src` (같은 파일명으로 덮어쓰면 마크업 수정 불필요) |
 | 신청 폼 항목 | `index.html` `#apply` + `assets/app.js`의 payload |
 | 색·여백 | `assets/styles.css` 맨 위 `:root` 변수 (`--brand: #059669`, `--brand-2: #0d9488`, `--brand-deep: #064e3b`) |
