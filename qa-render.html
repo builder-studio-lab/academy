@@ -6,22 +6,40 @@
 <title>QA render</title>
 <style>
   html, body { margin: 0; padding: 0; background: #ffffff; }
-  #win { position: relative; overflow: hidden; height: 100vh; }
-  #f { border: 0; display: block; background: #fff; }
+  body { display: flex; align-items: flex-start; gap: 0; }
+  .col { position: relative; overflow: hidden; height: 100vh; flex: none; }
+  .col iframe { border: 0; display: block; background: #fff; }
 </style>
 </head>
 <body>
-<div id="win"><iframe id="f" src="./index.html" width="375" height="12000" scrolling="no"></iframe></div>
 <script>
   var p = new URLSearchParams(location.search);
   var w = parseInt(p.get("w") || "375", 10);
-  var y = parseInt(p.get("y") || "0", 10);
-  var f = document.getElementById("f");
-  f.style.width = w + "px";
-  f.style.marginTop = (-y) + "px";
-  f.onload = function () {
-    document.title = "QA render w=" + w + " h=" + f.contentWindow.document.documentElement.scrollHeight;
-  };
+  var ys = (p.get("ys") || "0").split(",").map(function (v) { return parseInt(v, 10) || 0; });
+  ys.forEach(function (y) {
+    var col = document.createElement("div");
+    col.className = "col";
+    col.style.width = w + "px";
+    var f = document.createElement("iframe");
+    f.setAttribute("aria-hidden", "true");
+    f.setAttribute("tabindex", "-1");
+    f.width = w;
+    f.height = 20000;
+    f.frameBorder = "0";
+    f.style.width = w + "px";
+    f.style.marginTop = (-y) + "px";
+    f.src = "./index.html?qa=" + y;
+    col.appendChild(f);
+    document.body.appendChild(col);
+  });
+  var probe = setInterval(function () {
+    var f = document.querySelector("iframe");
+    if (f && f.contentWindow && f.contentWindow.document.querySelector(".site-footer")) {
+      var d = f.contentWindow.document;
+      document.title = "QA w=" + w + " footer=" + Math.round(d.querySelector(".site-footer").getBoundingClientRect().bottom + (parseInt(p.get("ys") || "0", 10) || 0));
+      clearInterval(probe);
+    }
+  }, 400);
 </script>
 </body>
 </html>
