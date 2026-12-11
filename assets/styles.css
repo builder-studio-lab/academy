@@ -791,6 +791,31 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
   .notice-strip__dot { animation: none; }
 }
 
+/* ── 좁은 화면: 비교표를 세로 카드로 ──────────────────────────────────── */
+@media (max-width: 719px) {
+  .section__eyebrow { letter-spacing: .14em; }
+  .vs-table { display: block; border-radius: 14px; }
+  .vs-table thead { display: none; }
+  .vs-table tbody { display: block; }
+  .vs-table tbody tr { display: block; padding: 12px 13px 11px; }
+  .vs-table tbody tr + tr { border-top: 1px solid var(--line); }
+  .vs-table tbody tr + tr td { border-top: 0; }
+  .vs-table tbody th {
+    display: block; padding: 0 0 7px; background: none;
+    font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--brand-ink);
+  }
+  .vs-table td { display: block; padding: 0; font-size: 12.9px; line-height: 1.55; }
+  .vs-table td + td { margin-top: 5px; }
+  .vs-table td.is-new { background: none; }
+  .vs-table td.is-old::before,
+  .vs-table td.is-new::before {
+    display: inline-block; width: 58px; margin-right: 4px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; vertical-align: 1px;
+  }
+  .vs-table td.is-old::before { content: "기존 방식"; color: var(--muted-2); }
+  .vs-table td.is-new::before { content: "우리 해답"; color: var(--brand-ink); }
+}
+
 /* ── tablet ───────────────────────────────────────────────────────────── */
 @media (min-width: 720px) {
   .wrap { padding: 0 28px; }
