@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA render</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  #win { position: relative; overflow: hidden; height: 100vh; }
+  #f { border: 0; display: block; background: #fff; }
+</style>
+</head>
+<body>
+<div id="win"><iframe id="f" src="./index.html" width="375" height="12000" scrolling="no"></iframe></div>
+<script>
+  var p = new URLSearchParams(location.search);
+  var w = parseInt(p.get("w") || "375", 10);
+  var y = parseInt(p.get("y") || "0", 10);
+  var f = document.getElementById("f");
+  f.style.width = w + "px";
+  f.style.marginTop = (-y) + "px";
+  f.onload = function () {
+    document.title = "QA render w=" + w + " h=" + f.contentWindow.document.documentElement.scrollHeight;
+  };
+</script>
+</body>
+</html>
