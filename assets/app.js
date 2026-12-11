@@ -357,7 +357,7 @@
 
   /* ── 6) 스크롤 등장 ─────────────────────────────────────────────────── */
   var targets = document.querySelectorAll(
-    ".section__head, .notice-card, .vs-table, .diagram, .stage-card, .plan, .instructor, .proof__meta, .apply__intro, .apply__card, .faq details"
+    ".section__head, .notice-card, .vs-table, .diagram, .stage-card, .team-card, .plan, .instructor, .proof__meta, .apply__intro, .apply__card, .faq details"
   );
 
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

@@ -11,12 +11,14 @@
 ```
 index.html            한 페이지 랜딩
                       히어로 → 왜 Builder-a4u(비교표) → 8단계 제작·납품 흐름도 →
-                      3단계 교육 로드맵 → 원데이 vs 4주 마스터 → 강사 소개 →
+                      AI 제작팀(토큰 90% 절약 도표) → 3단계 교육 로드맵 →
+                      원데이 vs 4주 마스터 → 강사 소개 →
                       실제 납품 미리보기 → 공지 → 알림 신청 폼 → FAQ
 assets/styles.css     스타일 (에메랄드 민트 톤 · 모바일 퍼스트 → 720px → 980px)
 assets/app.js         공지 데이터 · 메뉴 · 영상 재생 · 도표 라이트박스 · 신청 폼 전송 · 스크롤 등장
 assets/roadmap-3stage.jpg   3단계 교육 로드맵 도표 (1단계 무료 → 2단계 원데이 → 3단계 4주)
 assets/pipeline-8step.jpg   8단계 외주 제작·납품 흐름도
+assets/ai-team.png         AI 제작팀 & 토큰 90% 절약 구조도 (제작자 → 피클 → 코딩팀 4단 · 영상팀)
 assets/bsl-preview.png      실제 납품 사이트(빌더스튜디오랩 홈) 화면
 assets/instructor.jpg       강사 프로필 사진
 assets/intro.mp4      강의 안내 영상 (세로 1080×1920, 약 38초)

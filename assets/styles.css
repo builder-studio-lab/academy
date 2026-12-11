@@ -361,6 +361,11 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
 }
 .vs-table td.is-old { color: var(--muted-2); }
 .vs-table td.is-new { color: var(--ink); font-weight: 700; background: rgba(230, 247, 239, .42); }
+.vs-note { margin-top: 14px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.vs-note a {
+  font-weight: 800; color: var(--brand-ink);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px;
+}
 
 /* ── 단계 카드 ────────────────────────────────────────────────────────── */
 .stage-cards { display: grid; gap: 12px; margin-top: 16px; }
@@ -387,6 +392,30 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
   width: 5px; height: 5px; border-radius: 50%; background: var(--brand);
 }
 .stage-card--hot { border-color: #a7d9c4; box-shadow: 0 16px 38px rgba(5, 150, 105, .14); }
+
+/* ── AI 제작팀 요약 카드 ─────────────────────────────────────────────── */
+.section--team { border-bottom: 1px solid var(--line); }
+.team-cards { display: grid; gap: 12px; margin-top: 16px; }
+.team-card {
+  position: relative; background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 18px 16px 16px; box-shadow: var(--shadow-sm);
+}
+.team-card__role {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; letter-spacing: .04em; color: var(--brand-ink);
+  background: var(--brand-soft); border: 1px solid #c9ecdd;
+}
+.team-card__role::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--brand); flex: none;
+}
+.team-card h3 { margin-top: 10px; font-size: 17px; letter-spacing: -.02em; color: var(--ink); }
+.team-card__body { margin-top: 8px; font-size: 12.8px; line-height: 1.68; color: #3b4a45; }
+.team-card__body strong { color: var(--brand-ink); }
+.team-card--hot { border-color: #a7d9c4; box-shadow: 0 16px 38px rgba(5, 150, 105, .14); }
+.team-card--hot .team-card__role { color: #fff; background: linear-gradient(140deg, var(--brand-deep), var(--brand)); border-color: transparent; }
+.team-card--hot .team-card__role::before { background: var(--mint); }
 
 /* ── 포함 / 심화 비교 카드 ─────────────────────────────────────────────── */
 .plans { display: grid; gap: 14px; }
@@ -674,6 +703,7 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
   .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .notice-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stage-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .team-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .vs-table { font-size: 13.5px; }
   .vs-table th, .vs-table td { padding: 13px 14px; }
@@ -692,7 +722,7 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
 /* ── desktop ──────────────────────────────────────────────────────────── */
 @media (min-width: 980px) {
   .site-header__inner { height: 72px; }
-  .nav { display: flex; align-items: center; gap: 22px; }
+  .nav { display: flex; align-items: center; gap: 16px; }
   .nav a { font-size: 13.5px; font-weight: 600; color: #46564f; position: relative; padding: 6px 0; }
   .nav a::after {
     content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; border-radius: 2px;
@@ -728,6 +758,8 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
   .diagram__cap { padding: 18px 24px 20px; font-size: 13.5px; }
   .stage-card { padding: 22px 20px 20px; }
   .stage-cards { gap: 16px; margin-top: 22px; }
+  .team-card { padding: 22px 20px 20px; }
+  .team-cards { gap: 16px; margin-top: 22px; }
   .plan { padding: 26px 24px 22px; }
   .vs-table { font-size: 14px; }
   .vs-table th, .vs-table td { padding: 15px 18px; }
@@ -741,4 +773,5 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
 
 @media (min-width: 1180px) {
   .hero h1 { font-size: 46px; }
+  .nav { gap: 22px; }
 }
