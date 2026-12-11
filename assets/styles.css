@@ -90,7 +90,7 @@ small { font-size: .78em; font-weight: 600; color: var(--muted); letter-spacing:
 .brand__mark {
   display: inline-flex; flex: none;
   width: 36px; height: 36px; border-radius: 11px; overflow: hidden;
-  box-shadow: 0 6px 16px rgba(47, 107, 255, .28);
+  box-shadow: 0 6px 16px rgba(11, 229, 189, .30);
 }
 .brand__mark img { display: block; width: 100%; height: 100%; }
 .brand__mark--sm { width: 32px; height: 32px; border-radius: 9px; }
