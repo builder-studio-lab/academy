@@ -12,12 +12,14 @@
 index.html            한 페이지 랜딩 — 문제 → 페인포인트 → 해답 → 증거 순서
                       히어로(문제 제기) → 왜 막힐까(#pain, 3대 페인포인트) →
                       해답(#solution, 3가지 1:1 대응 + 비교표) →
+                      무료 전자책(#ebook, 이메일 리드 → PDF 즉시 다운로드) →
                       8단계 제작·납품 흐름도(#flow) → AI 제작팀(토큰 90% 절약 도표 #team) →
                       3단계 교육 로드맵(#roadmap) → 원데이 vs 4주 마스터(#curriculum) →
                       강사 증명(#instructor) → 실제 납품 미리보기(#proof) →
                       FAQ → 공지 → 알림 신청 폼
 assets/styles.css     스타일 (에메랄드 민트 톤 · 모바일 퍼스트 → 720px → 980px)
-assets/app.js         공지 데이터 · 메뉴 · 영상 재생 · 도표 라이트박스 · 신청 폼 전송 · 스크롤 등장
+assets/app.js         공지 데이터 · 메뉴 · 영상 재생 · 도표 라이트박스 · 신청/전자책 폼 전송 · 스크롤 등장
+assets/ebook-ai-team-guide.pdf  수강생용 무료 전자책 (6쪽, 《가짜 ‘쉽게 돈 버는 법’ 대신 내 손에 쥐는 진짜 무기》)
 assets/roadmap-3stage.jpg   3단계 교육 로드맵 도표 (1단계 무료 → 2단계 원데이 → 3단계 4주)
 assets/pipeline-8step.jpg   8단계 외주 제작·납품 흐름도
 assets/ai-team.png         AI 제작팀 & 토큰 90% 절약 구조도 (제작자 → 피클 → 코딩팀 4단 · 영상팀 · 고객응대팀)
@@ -47,11 +49,18 @@ assets/logo-mark-*.png, favicon*, icon-*.png, apple-touch-icon.png, manifest*.js
 ## 신청 폼 연결
 
 `assets/app.js`의 `ENDPOINT`는 기존 상담 폼 Apps Script(`bsl-consult-form`)입니다.
-교육 신청은 기존 시트와 섞이지 않도록 다음 값을 함께 보냅니다.
+교육 신청과 무료 전자책 리드가 모두 같은 시트로 들어가며, `product`·`inquiryType`으로 구분합니다.
 
 - `product`: `교육 · <과정명>` — 기존 `상담접수` 시트의 상품 칸에서 바로 구분됩니다.
 - `inquiryType`: `교육/특강 신청` — 별도 칸을 쓰게 될 때를 위한 값입니다.
 - `utm_source` / `utm_medium` / `utm_campaign`, `page`, `referrer`, `sid`(중복 방지)
+
+무료 전자책 리드(`#ebook`)는 같은 엔드포인트로 다음 값을 보냅니다.
+
+- `kind`: `ebook`, `inquiryType`: `전자책 리드`, `product`: `무료 전자책 · AI 4인 팀 가이드`
+- `contact`/`email`: 입력한 이메일, `name`: 이름(없으면 `전자책 신청자`)
+- 전송에 실패하면 브라우저 `localStorage`(`bsl_academy_ebook_pending`)에 쌓아 두고 다음 방문 때 다시 보냅니다.
+  다운로드 버튼은 전송 성공·실패와 관계없이 바로 노출됩니다.
 
 ## 작업 규칙
 

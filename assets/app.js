@@ -4,6 +4,7 @@
    2) 헤더 메뉴    : 모바일 토글
    3) 안내 영상    : 재생 버튼 → 영상 재생
    4) 신청 폼      : 검증 → Apps Script 전송 (교육/특강 구분 필드 포함)
+   4-b) 무료 전자책  : 이메일 리드 → 시트 저장 후 PDF 다운로드 노출
    5) 스크롤 등장
    ========================================================================== */
 (function () {
@@ -143,12 +144,62 @@
     syncVideoState();
   }
 
-  /* ── 4) 신청 폼 ─────────────────────────────────────────────────────── */
+  /* ── 4) 폼 공통 — Apps Script 엔드포인트·전송 도우미 ─────────────────── */
+  /* 상담·교육·전자책 신청이 모두 같은 웹앱(기존 시트 `상담접수` 탭)으로 들어갑니다. */
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbwgVc_1su78VtToJaSlklBRM04ZcsIUftq6K_cLYjlFWM8D8hI0Isw4N9wCqSqu_ls5Gg/exec";
+
+  function post(mode, body) {
+    return fetch(ENDPOINT, {
+      method: "POST",
+      mode: mode,
+      redirect: "follow",
+      cache: "no-store",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: body
+    });
+  }
+
+  function newSid() {
+    return "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function qs(name) {
+    try {
+      var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(location.search);
+      if (!m) return "";
+      return decodeURIComponent(m[1].replace(/\+/g, " ")).trim().slice(0, 60);
+    } catch (err) {
+      return "";
+    }
+  }
+
+  var UTM = { source: qs("utm_source"), medium: qs("utm_medium"), campaign: qs("utm_campaign") };
+
+  function looksLikeContact(v) {
+    v = String(v || "").trim();
+    if (!v) return false;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return true;
+    var digits = v.replace(/[^0-9]/g, "");
+    return digits.length >= 8 && digits.length <= 15;
+  }
+
+  function looksLikeEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim());
+  }
+
+  function pageMeta() {
+    return {
+      utm_source: UTM.source,
+      utm_medium: UTM.medium,
+      utm_campaign: UTM.campaign,
+      page: location.origin + location.pathname,
+      referrer: document.referrer || ""
+    };
+  }
+
+  /* ── 4-a) 교육 신청 폼 ──────────────────────────────────────────────── */
   var form = document.getElementById("applyForm");
   if (form) {
-    /* 상담 폼 Apps Script 웹앱 (기존 시트 `상담접수` 탭으로 저장 · 메일 알림) */
-    var ENDPOINT = "https://script.google.com/macros/s/AKfycbwgVc_1su78VtToJaSlklBRM04ZcsIUftq6K_cLYjlFWM8D8hI0Isw4N9wCqSqu_ls5Gg/exec";
-
     var submitBtn = document.getElementById("af-submit");
     var statusEl = document.getElementById("applyStatus");
     var doneEl = document.getElementById("applyDone");
@@ -168,30 +219,6 @@
       else el.removeAttribute("aria-invalid");
     }
 
-    function looksLikeContact(v) {
-      v = String(v || "").trim();
-      if (!v) return false;
-      if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return true;
-      var digits = v.replace(/[^0-9]/g, "");
-      return digits.length >= 8 && digits.length <= 15;
-    }
-
-    function newSid() {
-      return "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    }
-
-    function qs(name) {
-      try {
-        var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(location.search);
-        if (!m) return "";
-        return decodeURIComponent(m[1].replace(/\+/g, " ")).trim().slice(0, 60);
-      } catch (err) {
-        return "";
-      }
-    }
-
-    var UTM = { source: qs("utm_source"), medium: qs("utm_medium"), campaign: qs("utm_campaign") };
-
     function succeed() {
       if (doneEl) doneEl.hidden = false;
       form.classList.add("is-sent");
@@ -207,17 +234,6 @@
       setStatus("err", msg);
       if (submitBtn) submitBtn.disabled = false;
       busy = false;
-    }
-
-    function post(mode, body) {
-      return fetch(ENDPOINT, {
-        method: "POST",
-        mode: mode,
-        redirect: "follow",
-        cache: "no-store",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: body
-      });
     }
 
     function send(payload) {
@@ -302,6 +318,138 @@
     });
   }
 
+  /* ── 4-b) 무료 전자책 리드 마그넷 ────────────────────────────────────── */
+  /* 이메일(필수)·이름(선택) → 같은 Apps Script로 kind:'ebook' 전송 → 즉시 PDF 다운로드 노출.
+     전송이 막히면 기기(localStorage)에 남겨 다음 방문 때 다시 보내고, 다운로드는 그대로 제공합니다. */
+  var ebookForm = document.getElementById("ebookForm");
+  if (ebookForm) {
+    var ebSubmit = document.getElementById("ef-submit");
+    var ebStatus = document.getElementById("ebookStatus");
+    var ebDone = document.getElementById("ebookDone");
+    var ebDoneNote = document.getElementById("ebookDoneNote");
+    var ebEmail = document.getElementById("ef-email");
+    var ebName = document.getElementById("ef-name");
+    var EB_KEY = "bsl_academy_ebook_pending";
+    var EB_DONE = "bsl_academy_ebook_done";
+    var EB_DEFAULT_NOTE = "폰에서는 ‘파일 열기/저장’으로 바로 보실 수 있습니다. 오픈강의 일정도 남겨 주신 이메일로 먼저 보내드릴게요.";
+    var ebBusy = false;
+
+    function ebSetStatus(state, msg) {
+      if (!ebStatus) return;
+      ebStatus.setAttribute("data-state", state || "");
+      ebStatus.textContent = msg || "";
+    }
+
+    function ebReveal(note, silent) {
+      ebookForm.classList.add("is-sent");
+      if (ebDone) ebDone.hidden = false;
+      if (ebDoneNote) ebDoneNote.textContent = note || EB_DEFAULT_NOTE;
+      ebSetStatus("", "");
+      try { localStorage.setItem(EB_DONE, "1"); } catch (err) { /* 저장 불가 시 무시 */ }
+      if (!silent && ebDone && ebDone.scrollIntoView) {
+        ebDone.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+    }
+
+    function ebStore(payload) {
+      try { localStorage.setItem(EB_KEY, JSON.stringify({ at: Date.now(), payload: payload })); } catch (err) {}
+    }
+
+    function ebClearStore() {
+      try { localStorage.removeItem(EB_KEY); } catch (err) {}
+    }
+
+    function ebPayload() {
+      var email = ebEmail.value.trim().slice(0, 80);
+      var name = (ebName && ebName.value.trim().slice(0, 40)) || "";
+      var payload = {
+        sid: newSid(),
+        kind: "ebook",
+        name: name || "전자책 신청자",
+        contact: email,
+        email: email,
+        channel: "이메일",
+        product: "무료 전자책 · AI 4인 팀 가이드",
+        idea: "무료 전자책 PDF 다운로드",
+        inquiryType: "전자책 리드",
+        track: "무료 전자책",
+        source: "academy",
+        website: (ebookForm.elements.website && ebookForm.elements.website.value) || ""
+      };
+      var meta = pageMeta();
+      for (var k in meta) {
+        if (Object.prototype.hasOwnProperty.call(meta, k)) payload[k] = meta[k];
+      }
+      return payload;
+    }
+
+    function ebSend(payload) {
+      var body = JSON.stringify(payload);
+      return post("cors", body)
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.text();
+        })
+        .then(function (text) {
+          var data = null;
+          try { data = JSON.parse(text); } catch (err) { data = null; }
+          if (data && data.ok === false) throw new Error("save failed");
+          ebClearStore();
+          return true;
+        })
+        .catch(function () {
+          /* 응답을 읽을 수 없는 경우(CORS·오프라인)에도 한 번 더 보내 보고,
+             그래도 안 되면 기기에 쌓아 두고 다운로드는 바로 제공합니다. */
+          return post("no-cors", body)
+            .then(function () { ebClearStore(); return true; })
+            .catch(function () { ebStore(payload); return false; });
+        });
+    }
+
+    ebookForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (ebBusy) return;
+
+      var email = ebEmail.value.trim();
+      var ok = looksLikeEmail(email);
+      ebEmail.classList.toggle("is-invalid", !ok);
+      if (ok) ebEmail.removeAttribute("aria-invalid");
+      else ebEmail.setAttribute("aria-invalid", "true");
+
+      if (!ok) {
+        ebSetStatus("err", "이메일 주소를 확인해 주세요. 예: name@example.com");
+        ebEmail.focus();
+        return;
+      }
+
+      ebBusy = true;
+      if (ebSubmit) ebSubmit.disabled = true;
+      ebSetStatus("sending", "전자책을 준비하고 있습니다…");
+
+      ebSend(ebPayload()).then(function (saved) {
+        ebBusy = false;
+        if (ebSubmit) ebSubmit.disabled = false;
+        ebReveal(saved ? "" : "지금 기록이 조금 늦어질 수 있어요. 전자책은 바로 받으실 수 있고, 이메일은 다음 방문 때 자동으로 다시 보내 드립니다.");
+      });
+    });
+
+    /* 이전에 못 보낸 리드가 있으면 조용히 재전송 */
+    try {
+      var pendingRaw = localStorage.getItem(EB_KEY);
+      if (pendingRaw) {
+        var pendingData = JSON.parse(pendingRaw);
+        if (pendingData && pendingData.payload && (Date.now() - (pendingData.at || 0)) < 7 * 864e5) {
+          post("no-cors", JSON.stringify(pendingData.payload)).then(ebClearStore).catch(function () {});
+        }
+      }
+    } catch (err) { /* localStorage 접근 불가 시 무시 */ }
+
+    /* 이미 받은 적이 있으면 다시 방문했을 때 다운로드 버튼을 바로 보여 줍니다. */
+    try {
+      if (localStorage.getItem(EB_DONE) === "1") ebReveal("", true);
+    } catch (err) {}
+  }
+
   /* ── 5) 도표 라이트박스 (탭하면 전체 화면 확대) ─────────────────────── */
   var lb = document.getElementById("lightbox");
   var lbImg = document.getElementById("lightboxImg");
@@ -357,7 +505,7 @@
 
   /* ── 6) 스크롤 등장 ─────────────────────────────────────────────────── */
   var targets = document.querySelectorAll(
-    ".section__head, .notice-card, .vs-table, .diagram, .pain-card, .pain-bridge, .sol-card, .solution-proof, .stage-card, .team-card, .plan, .instructor, .proof__meta, .apply__intro, .apply__card, .faq details"
+    ".section__head, .notice-card, .vs-table, .diagram, .pain-card, .pain-bridge, .sol-card, .solution-proof, .stage-card, .team-card, .plan, .instructor, .proof__meta, .apply__intro, .apply__card, .faq details, .ebook, .ebook-band__inner"
   );
 
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
