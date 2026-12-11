@@ -1,0 +1,26 @@
+{
+  "name": "빌더스튜디오랩 아카데미",
+  "short_name": "BSL 아카데미",
+  "description": "폰 하나로 1인 앱 제작사 시스템을 복제하는 교육과정. 0단계 안내 영상 → 무료 오픈강의 → 원데이 세미나 → 4주 마스터.",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
