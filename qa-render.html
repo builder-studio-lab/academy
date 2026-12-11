@@ -28,7 +28,7 @@
     f.frameBorder = "0";
     f.style.width = w + "px";
     f.style.marginTop = (-y) + "px";
-    f.src = "./index.html?qa=" + y;
+    f.src = "./index.html?qa=" + y + "&b=" + Date.now();
     col.appendChild(f);
     document.body.appendChild(col);
   });
