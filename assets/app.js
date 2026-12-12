@@ -505,7 +505,7 @@
 
   /* ── 6) 스크롤 등장 ─────────────────────────────────────────────────── */
   var targets = document.querySelectorAll(
-    ".section__head, .notice-card, .vs-table, .diagram, .pain-card, .pain-bridge, .sol-card, .solution-proof, .stage-card, .team-card, .plan, .instructor, .proof__meta, .apply__intro, .apply__card, .faq details, .ebook, .ebook-band__inner"
+    ".section__head, .notice-card, .vs-table, .diagram, .pain-card, .pain-bridge, .sol-card, .solution-proof, .stage-card, .team-card, .plan, .instructor, .proof__meta, .apply__intro, .apply__card, .faq details, .ebook, .ebook-band__inner, .setup-card, .setup-note"
   );
 
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -523,6 +523,71 @@
       io.observe(el);
     });
   }
+
+  /* ── 7) 복사 버튼 (0단계 — 피클 초대 링크 · 메타 뮤즈 초대 코드) ────── */
+  var copyStatus = document.getElementById("setupCopyStatus");
+
+  function copySay(msg) {
+    if (copyStatus) copyStatus.textContent = msg;
+  }
+
+  /* 클립보드 API가 막힌 환경(구형 사파리·비보안 컨텍스트)용 대체 경로 */
+  function copyFallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch (err) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () {
+        return true;
+      }, function () {
+        return copyFallback(text);
+      });
+    }
+    return Promise.resolve(copyFallback(text));
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (!btn) return;
+    e.preventDefault();
+
+    var text = btn.getAttribute("data-copy") || "";
+    if (!text) return;
+
+    var labelEl = btn.querySelector("[data-copy-text]");
+    var name = btn.getAttribute("data-copy-name") || "내용";
+    var baseLabel = btn.getAttribute("data-copy-label") || (labelEl ? labelEl.textContent : "복사");
+
+    copyText(text).then(function (ok) {
+      btn.setAttribute("data-state", ok ? "copied" : "failed");
+      if (labelEl) labelEl.textContent = ok ? "복사했어요 ✓" : "길게 눌러 복사";
+      copySay(ok
+        ? name + " 복사 완료. 붙여넣기 해 주세요."
+        : name + " 자동 복사가 막혔습니다. 표시된 내용을 길게 눌러 직접 복사해 주세요.");
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () {
+        btn.removeAttribute("data-state");
+        if (labelEl) labelEl.textContent = baseLabel;
+      }, 2200);
+    });
+  });
 
   /* ── 기타 ───────────────────────────────────────────────────────────── */
   var yearEl = document.getElementById("year");
