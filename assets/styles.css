@@ -224,17 +224,6 @@ small { font-size: .86em; font-weight: 600; color: var(--muted); letter-spacing:
   display: block; width: 100%; height: auto; aspect-ratio: 9 / 16;
   object-fit: cover; background: #01100e;
 }
-/* 포스터 상단 라벨 덮개(방문자 기준 표현) */
-.video-card__pill {
-  position: absolute; z-index: 2; top: 6.6%; left: 50%; transform: translateX(-50%);
-  display: inline-flex; align-items: center; justify-content: center;
-  min-width: 170px; padding: 8px 16px; border-radius: 999px;
-  font-size: 12.5px; font-weight: 700; letter-spacing: .02em; white-space: nowrap;
-  color: #d6e9e0; background: #20282a;
-  border: 1px solid rgba(167, 243, 208, .35);
-  pointer-events: none; transition: opacity .25s ease;
-}
-.video-card.is-started .video-card__pill { opacity: 0; }
 .video-card__play {
   position: absolute; inset: 0; bottom: 44px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
