@@ -689,6 +689,7 @@ small { font-size: .86em; font-weight: 600; color: var(--muted); letter-spacing:
 .aform__consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); line-height: 1.65; }
 .aform__consent input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brand); }
 .aform__hp { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0; }
+.aform__note { margin-top: 12px; font-size: 13px; line-height: 1.65; color: var(--muted-2); }
 .aform__submit { width: 100%; margin-top: 2px; color: #fff; background: linear-gradient(118deg, var(--brand-deep) 0%, var(--brand) 60%, var(--brand-2) 100%); box-shadow: 0 12px 26px rgba(5, 150, 105, .3); }
 .aform__submit:hover { transform: translateY(-1px); box-shadow: 0 16px 32px rgba(5, 150, 105, .36); }
 .aform__status { min-height: 20px; font-size: 14px; font-weight: 600; }
