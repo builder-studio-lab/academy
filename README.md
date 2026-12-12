@@ -10,13 +10,19 @@
 
 ```
 index.html            한 페이지 랜딩 — 문제 → 페인포인트 → 해답 → 증거 순서
-                      히어로(문제 제기) → 왜 막힐까(#pain, 3대 페인포인트) →
+                      히어로(문제 제기) →
+                      왜 막힐까(#pain, 3대 페인포인트) →
                       해답(#solution, 3가지 1:1 대응 + 비교표) →
                       무료 전자책(#ebook, 이메일 리드 → PDF 즉시 다운로드) →
+                      0단계 세팅(#setup, 수업 전 피클·메타 뮤즈 가입 카드) →
                       8단계 제작·납품 흐름도(#flow) → AI 제작팀(토큰 90% 절약 도표 #team) →
                       3단계 교육 로드맵(#roadmap) → 원데이 vs 4주 마스터(#curriculum) →
                       강사 증명(#instructor) → 실제 납품 미리보기(#proof) →
                       FAQ → 공지 → 알림 신청 폼
+robots.txt            검색엔진·AI 크롤러 허용 (GPTBot·OAI-SearchBot·PerplexityBot·ClaudeBot 등)
+sitemap.xml           사이트맵 (lastmod 2026-12-12)
+llms.txt              AI 검색·답변 엔진(GEO/AEO)용 과정 요약 — 강점·4단계 커리큘럼·무료 AI 4인 팀·8단계·FAQ
+assets/og-cover.png   SNS·메신저 공유 카드 (1200×630, og:image · twitter:image)
 assets/styles.css     스타일 (에메랄드 민트 톤 · 모바일 퍼스트 → 720px → 980px)
 assets/app.js         공지 데이터 · 메뉴 · 영상 재생 · 도표 라이트박스 · 신청/전자책 폼 전송 · 스크롤 등장
 assets/ebook-ai-team-guide.pdf  수강생용 무료 전자책 (6쪽, 《가짜 ‘쉽게 돈 버는 법’ 대신 내 손에 쥐는 진짜 무기》)
@@ -39,6 +45,7 @@ assets/logo-mark-*.png, favicon*, icon-*.png, apple-touch-icon.png, manifest*.js
 | 바꾸고 싶은 것 | 위치 |
 | --- | --- |
 | 공지사항 글 | `assets/app.js` 상단 `NOTICES` 배열 (`pinned: true`가 맨 위·상단 띠에 노출) |
+| 0단계 준비(피클·뮤즈) 링크·초대 코드 | `index.html` `#setup` 섹션 (`data-copy` 값 = 복사되는 내용) |
 | 비교표·해답 카드·단계 카드·강사 소개 문구 | `index.html` `#solution` · `#pain` · `#roadmap` · `#instructor` 섹션 |
 | 도표 이미지 교체 | `index.html`의 `data-zoom` 경로 + `img src` (같은 파일명으로 덮어쓰면 마크업 수정 불필요) |
 | 신청 폼 항목 | `index.html` `#apply` + `assets/app.js`의 payload |

@@ -1,4 +1,56 @@
+# 빌더스튜디오랩 아카데미 — https://builder-studio-lab.github.io/academy/
+# 검색엔진·AI 답변 엔진 모두에게 전체 공개합니다. (강의 소개·커리큘럼 인용 환영)
+
 User-agent: *
 Allow: /
 
+# ── AI 검색·답변 엔진 (GEO/AEO) ─────────────────────────────────────────
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Daum
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://builder-studio-lab.github.io/academy/sitemap.xml
+
+# AI·LLM용 요약 문서 (강점·4단계 커리큘럼·무료 AI 4인 팀 구조)
+# https://builder-studio-lab.github.io/academy/llms.txt
