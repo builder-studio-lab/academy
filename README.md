@@ -43,6 +43,7 @@ assets/logo-mark-*.png, favicon*, icon-*.png, apple-touch-icon.png, manifest*.js
 | 도표 이미지 교체 | `index.html`의 `data-zoom` 경로 + `img src` (같은 파일명으로 덮어쓰면 마크업 수정 불필요) |
 | 신청 폼 항목 | `index.html` `#apply` + `assets/app.js`의 payload |
 | 색·여백 | `assets/styles.css` 맨 위 `:root` 변수 (`--brand: #059669`, `--brand-2: #0d9488`, `--brand-deep: #064e3b`) |
+| 상담 채팅·전화 요청 위젯 문구 | `assets/consult-chat.config.js`의 `greeting`·`faq`·`keywords`·`callback` (엔진은 `assets/consult-chat.js`, 색은 `theme.accent`) |
 
 공지사항은 나중에 구글 시트로 바꿀 수 있게 데이터와 렌더링을 분리해 두었습니다. `NOTICES`를 `fetch()` 결과로 바꾸면 화면 코드는 그대로 둘 수 있습니다.
 
@@ -50,6 +51,15 @@ assets/logo-mark-*.png, favicon*, icon-*.png, apple-touch-icon.png, manifest*.js
 
 `assets/app.js`의 `ENDPOINT`는 기존 상담 폼 Apps Script(`bsl-consult-form`)입니다.
 교육 신청과 무료 전자책 리드가 모두 같은 시트로 들어가며, `product`·`inquiryType`으로 구분합니다.
+
+## 상담 채팅·전화 요청 위젯
+
+외주 홈페이지와 **같은 엔진**(`assets/consult-chat.js` + `consult-chat.css`)을 쓰고, 이 사이트의 문구·질문·색만 `assets/consult-chat.config.js`에서 바꿔 끼웁니다.
+
+- 흐름: ① 빠른 질문 자동 응답(수강료·일정·PC 없이·코딩·원데이/4주·준비물) → ② 채팅 문의(이름·연락처) → ③ 전화 상담 요청(번호·희망 시간대)
+- 전송: 위 `ENDPOINT`(같은 Apps Script)로 보내며, `상담접수` 시트의 **희망 연락 방식** 칸에 `채팅 문의` / `전화요청`이 들어갑니다.
+- 본문의 `채팅으로 바로 묻기` 버튼은 `data-consult-chat-open` 속성만 붙이면 동작합니다.
+
 
 - `product`: `교육 · <과정명>` — 기존 `상담접수` 시트의 상품 칸에서 바로 구분됩니다.
 - `inquiryType`: `교육/특강 신청` — 별도 칸을 쓰게 될 때를 위한 값입니다.
