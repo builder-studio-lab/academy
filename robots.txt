@@ -52,5 +52,5 @@ Allow: /
 
 Sitemap: https://builder-studio-lab.github.io/academy/sitemap.xml
 
-# AI·LLM용 요약 문서 (강점·4단계 커리큘럼·무료 AI 4인 팀 구조)
+# AI·LLM용 요약 문서 (강점·4단계 커리큘럼·AI 제작팀 구조)
 # https://builder-studio-lab.github.io/academy/llms.txt
