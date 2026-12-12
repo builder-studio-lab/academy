@@ -74,7 +74,7 @@ assets/logo-mark-*.png, favicon*, icon-*.png, apple-touch-icon.png, manifest*.js
 
 무료 전자책 리드(`#ebook`)는 같은 엔드포인트로 다음 값을 보냅니다.
 
-- `kind`: `ebook`, `inquiryType`: `전자책 리드`, `product`: `무료 전자책 · AI 4인 팀 가이드`
+- `kind`: `ebook`, `inquiryType`: `전자책 리드`, `product`: `무료 전자책 · AI 제작팀 가이드`
 - `contact`/`email`: 입력한 이메일, `name`: 이름(없으면 `전자책 신청자`)
 - 전송에 실패하면 브라우저 `localStorage`(`bsl_academy_ebook_pending`)에 쌓아 두고 다음 방문 때 다시 보냅니다.
   다운로드 버튼은 전송 성공·실패와 관계없이 바로 노출됩니다.

@@ -369,7 +369,7 @@
         contact: email,
         email: email,
         channel: "이메일",
-        product: "무료 전자책 · AI 4인 팀 가이드",
+        product: "무료 전자책 · AI 제작팀 가이드",
         idea: "무료 전자책 PDF 다운로드",
         inquiryType: "전자책 리드",
         track: "무료 전자책",
