@@ -24,7 +24,12 @@
   var m = document.getElementById("m");
   var d = document.getElementById("d");
   if (only === "m") { document.body.className = "only-m"; d.remove(); }
-  else if (only === "d") { document.body.className = "only-d"; m.remove(); d.hidden = false; }
+  else if (only === "d") {
+    document.body.className = "only-d"; m.remove(); d.hidden = false;
+    var s = Math.min(1, window.innerWidth / 1920);
+    d.style.transformOrigin = "top left";
+    d.style.transform = "scale(" + s + ")";
+  }
   else { document.body.className = "both"; d.hidden = false; }
   if (src) {
     if (m.parentNode) m.src = src;
