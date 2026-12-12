@@ -374,7 +374,8 @@
         inquiryType: "전자책 리드",
         track: "무료 전자책",
         source: "academy",
-        website: (ebookForm.elements.website && ebookForm.elements.website.value) || ""
+        website: (ebookForm.elements.website && ebookForm.elements.website.value) || "",
+        marketingConsent: !!(document.getElementById("ef-consent") && document.getElementById("ef-consent").checked)
       };
       var meta = pageMeta();
       for (var k in meta) {
