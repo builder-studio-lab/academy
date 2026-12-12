@@ -21,7 +21,7 @@ index.html            한 페이지 랜딩 — 문제 → 페인포인트 → �
                       FAQ → 공지 → 알림 신청 폼
 robots.txt            검색엔진·AI 크롤러 허용 (GPTBot·OAI-SearchBot·PerplexityBot·ClaudeBot 등)
 sitemap.xml           사이트맵 (lastmod 2026-12-12)
-llms.txt              AI 검색·답변 엔진(GEO/AEO)용 과정 요약 — 강점·4단계 커리큘럼·무료 AI 4인 팀·8단계·FAQ
+llms.txt              AI 검색·답변 엔진(GEO/AEO)용 과정 요약 — 강점·4단계 커리큘럼·AI 제작팀·8단계·FAQ
 assets/og-cover.png   SNS·메신저 공유 카드 (1200×630, og:image · twitter:image)
 assets/styles.css     스타일 (에메랄드 민트 톤 · 모바일 퍼스트 → 720px → 980px)
 assets/app.js         공지 데이터 · 메뉴 · 영상 재생 · 도표 라이트박스 · 신청/전자책 폼 전송 · 스크롤 등장

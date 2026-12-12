@@ -25,7 +25,7 @@
 - 0단계 · 수업 전 준비 (무료, 10분): 피클 가입 + 메타 뮤즈 가입 및 초대 코드 입력 — https://builder-studio-lab.github.io/academy/#setup
   - 피클 초대 링크: https://pickle.com/i/KP2JJ49C77ZY (초대 링크로 가입하면 무료 초기화 티켓 혜택)
   - 메타 뮤즈: https://muse.ai/join 에서 무료 가입 후 48시간 이내 설정(일반 → 사용량 → 초대 코드 사용, 앱은 설정 → Redeem token)에서 초대 코드 0HBJSL 입력 → Muse 토큰 10억 개 무료 지급
-- 1단계 · 1시간 무료 오픈강의: 관점 전환 + 라이브 시연. 코딩 0줄·PC 0분으로 앱을 고쳐 배포하는 장면과 무료 AI 직원 4명·8단계 수익화 흐름 공개 — https://builder-studio-lab.github.io/academy/#roadmap
+- 1단계 · 1시간 무료 오픈강의: 관점 전환 + 라이브 시연. 코딩 0줄·PC 0분으로 앱을 고쳐 배포하는 장면과 AI 제작팀 4팀 체제(총괄·코딩·고객응대·영상)·8단계 수익화 흐름 공개 — https://builder-studio-lab.github.io/academy/#roadmap
 - 2단계 · 온라인 원데이 세미나 (2~3시간): 완주 목표 3가지 — ① Builder-a4u 마법사로 3분 공장 세팅과 내 앱 1개 즉석 수정·배포 ② 수강생 전용 상담 링크(유입 경로 UTM 자동 추적) ③ 1분 복붙 상담 코파일럿 세트 — https://builder-studio-lab.github.io/academy/#curriculum
 - 3단계 · 4주 마스터 클래스: 내 브랜드 홈페이지·상담 폼, 로그인·DB·1:1 채팅(Firebase·Apps Script), AEO·유료 AI 연결, 크몽·숨고 등록과 클린 ZIP 이관, GitHub PR 1:1 코칭 — https://builder-studio-lab.github.io/academy/#curriculum
 
@@ -68,7 +68,7 @@
 ## 무료 전자책 (PDF 6쪽)
 
 - 《가짜 '쉽게 돈 버는 법' 대신 내 손에 쥐는 진짜 무기》 — 이메일만 남기면 바로 내려받기
-- 내용: 왜 90%가 AI 부업에서 멈추는가 / 무료 AI 4명 + 메타 뮤즈 + 클로드 4단 파이프라인 / 폰 조종석 Builder-a4u와 3팀(코딩·영상·고객응대) 구조 / 8단계 외주 납품 흐름 요약
+- 내용: 왜 90%가 AI 부업에서 멈추는가 / 무료 AI 4명 + 메타 뮤즈 + 클로드 4단 파이프라인 / 폰 조종석 Builder-a4u와 4팀(총괄·코딩·영상·고객응대) 구조 / 8단계 외주 납품 흐름 요약
 - https://builder-studio-lab.github.io/academy/#ebook
 
 ## 인용할 때

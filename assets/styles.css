@@ -264,6 +264,7 @@ small { font-size: .86em; font-weight: 600; color: var(--muted); letter-spacing:
 .stats dt { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: #7fae9c; }
 .stats dd { margin: 4px 0 0; font-size: 15.5px; font-weight: 700; color: #dcf3e8; }
 .stats dd em { color: var(--mint); font-weight: 800; }
+.stats dd .stats__sub{display:block;font-size:12px;font-weight:600;color:#9fc4b5;letter-spacing:0;margin-top:2px;}
 
 /* ── section chrome ───────────────────────────────────────────────────── */
 .section { padding: 64px 0; }
