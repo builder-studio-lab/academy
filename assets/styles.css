@@ -436,6 +436,25 @@ small { font-size: .86em; font-weight: 600; color: var(--muted); letter-spacing:
 }
 .sol-card--hot { border-color: #a7d9c4; box-shadow: 0 16px 38px rgba(5, 150, 105, .14); }
 .sol-card--hot .sol-card__why { background: #f1fbf6; border-color: #c9ecdd; }
+
+/* 해답 요약 — 대표 문장 (「코딩의 주권, 쉬운 말 번역 팩」) */
+.sol-creed {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 16px;
+  margin-top: 24px; padding: 18px 20px;
+  background: linear-gradient(116deg, #052e28 0%, #064e3b 62%, #065f46 100%);
+  border-radius: var(--radius); box-shadow: 0 16px 38px rgba(3, 35, 33, .18);
+}
+.sol-creed__label {
+  flex: none; font-size: 12.5px; font-weight: 800; letter-spacing: .06em; color: #052e28;
+  background: linear-gradient(118deg, #6ee7b7, #2dd4bf);
+  padding: 5px 11px; border-radius: 999px;
+}
+.sol-creed__body { min-width: 0; }
+.sol-creed strong {
+  display: block; font-size: 18px; line-height: 1.5; letter-spacing: -.02em;
+  font-weight: 800; color: #fff;
+}
+.sol-creed__sub { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.65; color: #a7f3d0; }
 .solution-proof {
   margin-top: 32px; padding: 24px 22px 22px;
   background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
